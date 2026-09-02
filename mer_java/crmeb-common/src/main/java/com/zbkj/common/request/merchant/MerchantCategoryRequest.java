@@ -40,6 +40,9 @@ public class MerchantCategoryRequest implements Serializable {
     @Length(max = 50, message = "分类名称长度不能超过50个字符")
     private String name;
 
+    @ApiModelProperty(value = "多语言分类名称(JSON)")
+    private String nameJson;
+
     @ApiModelProperty(value = "手续费(%)")
     @NotNull(message = "手续费不能为空")
     @Range(min = 0, max = 100, message = "手续费率必须在0-100")

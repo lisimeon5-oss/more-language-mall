@@ -107,7 +107,11 @@ public class MerchantController {
     @ApiOperation(value = "获取全部商户分类列表")
     @RequestMapping(value = "/all/category/list", method = RequestMethod.GET)
     public CommonResult<List<MerchantCategory>> allCategoryList() {
-        return CommonResult.success(merchantCategoryService.allList());
+        List<MerchantCategory> list = merchantCategoryService.allList();
+        if (list != null) {
+            list.forEach(c -> c.setName(merchantCategoryService.resolveDisplayName(c)));
+        }
+        return CommonResult.success(list);
     }
 
     @ApiOperation(value = "获取商户客服信息")

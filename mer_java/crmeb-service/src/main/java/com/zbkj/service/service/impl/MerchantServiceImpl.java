@@ -600,7 +600,7 @@ public class MerchantServiceImpl extends ServiceImpl<MerchantDao, Merchant> impl
         MerchantCategory merchantCategory = merchantCategoryService.getById(merchant.getCategoryId());
         MerchantType merchantType = merchantTypeService.getById(merchant.getTypeId());
         BeanUtils.copyProperties(merchant, baseInfo);
-        baseInfo.setMerCategory(merchantCategory.getName());
+        baseInfo.setMerCategory(merchantCategoryService.resolveDisplayName(merchantCategory));
         baseInfo.setMerType(merchantType.getName());
         baseInfo.setReceiptPrintingSwitch(merchant.getReceiptPrintingSwitch());
         return baseInfo;
@@ -1213,7 +1213,7 @@ public class MerchantServiceImpl extends ServiceImpl<MerchantDao, Merchant> impl
                 CategoryMerchantResponse response = new CategoryMerchantResponse();
                 MerchantCategory merchantCategory = categoryMap.get(m.getCategoryId());
                 response.setId(merchantCategory.getId());
-                response.setName(merchantCategory.getName());
+                response.setName(merchantCategoryService.resolveDisplayName(merchantCategory));
                 response.getMerchantList().add(m);
                 responseList.add(response);
             }
