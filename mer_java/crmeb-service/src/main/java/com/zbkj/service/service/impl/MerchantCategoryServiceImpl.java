@@ -155,6 +155,9 @@ public class MerchantCategoryServiceImpl extends ServiceImpl<MerchantCategoryDao
      * @param name 分类名称
      */
     private Boolean checkName(String name) {
+        if (StrUtil.isBlank(name)) {
+            return Boolean.FALSE;
+        }
         LambdaQueryWrapper<MerchantCategory> lqw = Wrappers.lambdaQuery();
         lqw.select(MerchantCategory::getId);
         lqw.eq(MerchantCategory::getName, name);

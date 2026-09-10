@@ -103,7 +103,7 @@
 import * as merchant from '@/api/merchant';
 import { systemLanguageList } from '@/api/systemLanguage';
 import { defaultLangList } from '@/i18n/defaultLangList';
-import { getLocalizedName } from '@/utils/localizedName';
+import { getLocalizedName, resolveFormActiveLang, hasI18nNameContent, buildI18nNameJson, pickFormName } from '@/utils/localizedName';
 import { checkPermi } from '@/utils/permission'; // 权限判断函数
 export default {
   data() {
@@ -127,7 +127,7 @@ export default {
       },
       langOptions: defaultLangList.map((i) => ({ code: i.value, label: i.label })),
       defaultLangCode: 'zh-cn',
-      activeLang: 'zh-cn',
+      activeLang: (this.$i18n && this.$i18n.locale) || 'zh-cn',
       nameJsonForm: defaultLangList.reduce((acc, i) => {
         if (i.value !== 'zh-cn') acc[i.value] = '';
         return acc;
@@ -137,7 +137,13 @@ export default {
   computed: {
     rules() {
       return {
-        name: [{ required: true, message: this.$t('category.pleaseEnterCategoryName'), trigger: 'blur' }],
+        name: [{
+          validator: (rule, value, callback) => {
+            if (hasI18nNameContent(pickFormName(this), this.nameJsonForm)) callback();
+            else callback(new Error(this.$t('category.pleaseEnterCategoryName')));
+          },
+          trigger: 'blur',
+        }],
         handlingFee: [{ required: true, message: this.$t('merchant.pleaseEnterHandlingFee'), trigger: 'change' }],
       };
     },
@@ -186,12 +192,12 @@ export default {
             this.defaultLangCode = defaultLang ? defaultLang.code : 'zh-cn';
           }
           this.nameJsonForm = this.parseNameJson(this.formData && this.formData.nameJson);
-          this.activeLang = this.defaultLangCode;
+          this.activeLang = resolveFormActiveLang(this);
         })
         .catch(() => {
           this.langOptions = defaultLangList.map((i) => ({ code: i.value, label: i.label }));
           this.nameJsonForm = this.parseNameJson(this.formData && this.formData.nameJson);
-          this.activeLang = this.defaultLangCode;
+          this.activeLang = resolveFormActiveLang(this);
         });
     },
     parseNameJson(nameJson) {
@@ -208,13 +214,7 @@ export default {
       return form;
     },
     buildNameJson() {
-      const obj = {};
-      this.langOptions.forEach((lang) => {
-        if (lang.code === this.defaultLangCode) return;
-        const value = (this.nameJsonForm[lang.code] || '').trim();
-        if (value) obj[lang.code] = value;
-      });
-      return Object.keys(obj).length ? JSON.stringify(obj) : '';
+      return buildI18nNameJson(this.langOptions, this.nameJsonForm, this.defaultLangCode, pickFormName(this));
     },
     // 列表
     getList(num) {
@@ -252,7 +252,7 @@ export default {
         };
         this.nameJsonForm = this.parseNameJson(editDate.nameJson);
       }
-      this.activeLang = this.defaultLangCode;
+      this.activeLang = resolveFormActiveLang(this);
       this.dialogVisible = true;
       this.$nextTick(() => {
         this.$refs.dataForm && this.$refs.dataForm.clearValidate();
@@ -261,7 +261,7 @@ export default {
     resetForm() {
       this.formData = { id: 0, name: '', handlingFee: 0, nameJson: '' };
       this.nameJsonForm = this.emptyNameJsonForm();
-      this.activeLang = this.defaultLangCode;
+      this.activeLang = resolveFormActiveLang(this);
       this.loading = false;
     },
     submitForm() {

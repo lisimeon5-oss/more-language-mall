@@ -1,0 +1,15 @@
+﻿index.vue:89: v-model.trim="formValidate.nameJson[lang.code]"
+index.vue:619: OneattrValue: [Object.assign({}, defaultObj.attrValueList[0])], // 单规格
+index.vue:620: ManyAttrValue: [Object.assign({}, defaultObj.attrValueList[0])], // 多规格
+index.vue:708: watch: {
+index.vue:788: if (item.code !== this.defaultLangCode && !Object.prototype.hasOwnProperty.call(this.formValidate.nameJson, item.code)) {
+index.vue:789: this.$set(this.formValidate.nameJson, item.code, '');
+index.vue:1275: const nameMap = { ...(this.formValidate.nameJson || {}) };
+index.vue:1277: data.nameJson = JSON.stringify(nameMap);
+product.js:7: formValidate: Object.assign({}, defaultObj, { nameJson: {} }),
+product.js:23: parseNameJson(nameJson) {
+product.js:24: if (!nameJson) return {};
+product.js:25: if (typeof nameJson === 'object') return nameJson;
+product.js:27: const parsed = JSON.parse(nameJson);
+product.js:36: this.formValidate = {
+product.js:39: nameJson: this.parseNameJson(info.nameJson),

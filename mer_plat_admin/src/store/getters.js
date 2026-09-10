@@ -37,7 +37,11 @@ const getters = {
       state.merchant.merchantClassify,
       (state.themeConfig && state.themeConfig.themeConfig && state.themeConfig.themeConfig.globalI18n) || 'zh-cn',
     ),
-  merchantType: (state) => state.merchant.merchantType,
+  merchantType: (state) =>
+    localizeNamedTree(
+      state.merchant.merchantType,
+      (state.themeConfig && state.themeConfig.themeConfig && state.themeConfig.themeConfig.globalI18n) || 'zh-cn',
+    ),
   frontDomain: (state) => state.settings.frontDomain,
   mediaDomain: (state) => state.settings.mediaDomain,
   mobileTheme: (state) => state.settings.mobileTheme,

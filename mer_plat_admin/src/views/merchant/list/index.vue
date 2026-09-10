@@ -82,7 +82,9 @@
         class="mt20"
       >
         <el-table-column prop="id" label="ID" min-width="60" />
-        <el-table-column prop="name" :label="$t('product.merchantName')" min-width="180" :show-overflow-tooltip="true" />
+        <el-table-column :label="$t('product.merchantName')" min-width="180" :show-overflow-tooltip="true">
+          <template slot-scope="scope">{{ getLocalizedMerchantName(scope.row) }}</template>
+        </el-table-column>
         <el-table-column prop="realName" :label="$t('merchant.merchantRealName')" min-width="150" />
         <el-table-column :label="$t('merchant.createType')" min-width="120">
           <template slot-scope="scope">
@@ -249,6 +251,7 @@ import creatMerchant from './creatMerchant';
 import { mapGetters } from 'vuex';
 import { checkPermi } from '@/utils/permission'; // 权限判断函数
 import { merchantLogin } from '@/api/user';
+import { getLocalizedName } from '@/utils/localizedName';
 
 export default {
   name: 'MerchantList',
@@ -313,6 +316,15 @@ export default {
         num: [{ required: true, message: this.$t('merchant.modifyCountLabel'), trigger: 'change' }],
       };
     },
+    currentLocale() {
+      return (
+        (this.$store.state.themeConfig &&
+          this.$store.state.themeConfig.themeConfig &&
+          this.$store.state.themeConfig.themeConfig.globalI18n) ||
+        this.$i18n.locale ||
+        'zh-cn'
+      );
+    },
   },
   mounted() {
     if (!this.merchantClassify.length) this.$store.dispatch('merchant/getMerchantClassify');
@@ -322,6 +334,9 @@ export default {
   },
   methods: {
     checkPermi,
+    getLocalizedMerchantName(row) {
+      return getLocalizedName(row, this.currentLocale);
+    },
     //详情中点击编辑按钮
     onChangeEdit() {
       this.isDisabled = !this.isDisabled;

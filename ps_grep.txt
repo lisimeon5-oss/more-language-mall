@@ -1,0 +1,64 @@
+﻿153: public PageInfo<AdminProductListResponse> getAdminList(MerProductSearchRequest request, SystemAdmin admin) {
+183: BeanUtils.copyProperties(product, productResponse);
+207: BeanUtils.copyProperties(e, vo);
+219: public Boolean save(ProductAddRequest request) {
+253: BeanUtils.copyProperties(request, product);
+315: BeanUtils.copyProperties(e, attrValue);
+528: public Boolean update(ProductAddRequest productRequest, SystemAdmin admin) {
+578: BeanUtils.copyProperties(productRequest, product);
+629: BeanUtils.copyProperties(e, attrValue);
+817: * @return ProductInfoResponse
+820: public ProductInfoResponse getInfo(Integer id, SystemAdmin admin) {
+829: ProductInfoResponse productInfoResponse = new ProductInfoResponse();
+830: BeanUtils.copyProperties(product, productInfoResponse);
+837: productInfoResponse.setAttrList(attrList);
+842: BeanUtils.copyProperties(e, valueResponse);
+849: productInfoResponse.setAttrValueList(valueResponseList);
+852: productInfoResponse.setContent(sd.getDescription());
+859: productInfoResponse.setCouponIds(ids);
+861: productInfoResponse.setCouponList(couponService.findSimpleListByIdList(ids));
+866: productInfoResponse.setCollectNum(productRelationService.getCollectCountByProductId(product.getId()));
+871: productInfoResponse.setGuaranteeList(guaranteeList);
+877: productInfoResponse.setSystemFormValue(systemForm.getFormValue());
+879: return productInfoResponse;
+1024: copyProduct = productUtils.getTaobaoProductInfo99Api(url, tag);
+1027: copyProduct = productUtils.getJDProductInfo99Api(url, tag);
+1030: copyProduct = productUtils.getSuningProductInfo99Api(url, tag);
+1033: copyProduct = productUtils.getPddProductInfo99Api(url, tag);
+1036: copyProduct = productUtils.getTmallProductInfo99Api(url, tag);
+1215: public PageInfo<Product> getIndexProduct(Integer cid, PageParamRequest pageParamRequest) {
+1262: public PageInfo<ProductFrontResponse> findH5List(ProductFrontSearchRequest request, PageParamRequest pageRequest) {
+1355: BeanUtils.copyProperties(response, product);
+1513: public PageInfo<PlatformProductListResponse> getPlatformPageList(PlatProductSearchRequest request) {
+1686: public Boolean addBrowse(Integer proId) {
+1715: BeanUtils.copyProperties(product, response);
+1728: public PageInfo<Product> findMerchantProH5List(MerchantProductSearchRequest request, PageParamRequest pageParamRequest) {
+1881: public PageInfo<Product> getCouponProList(CouponProductSearchRequest request) {
+2069: public Boolean quickAddStock(ProductAddStockRequest request, SystemAdmin admin) {
+2385: public PageInfo<ProductActivityResponse> getActivitySearchPage(ProductActivitySearchRequest request, SystemAdmin admin) {
+2440: public PageInfo<ProductMarketingResponse> getMarketingSearchPage(PlatProductMarketingSearchRequest request, SystemAdmin admin) {
+2471: public PageInfo<ProductActivityResponse> getActivitySearchPageByMerchant(ProductActivitySearchRequest request, SystemAdmin admin) {
+2523: public PageInfo<ProductMarketingResponse> getMarketingSearchPageByMerchant(MerProductMarketingSearchRequest request, SystemAdmin admin) {
+2589: BeanUtils.copyProperties(product, r);
+2630: BeanUtils.copyProperties(e, vo);
+2644: public PageInfo<Product> findCouponProductList(Integer couponId, Integer couponCategory, String couponLinkedDate, SystemCouponProductSearchRequest pageParamRequest) {
+2788: public PageInfo<RecommendProductResponse> findRecommendPage(PageParamRequest pageRequest) {
+2803: BeanUtils.copyProperties(p, response);
+2817: public PageInfo<RecommendProductResponse> findMemberPage(PageParamRequest pageParamRequest) {
+2833: BeanUtils.copyProperties(p, response);
+2958: public Boolean addFeedbackCoupons(ProductAddFeedbackCouponsRequest request, SystemAdmin admin) {
+3197: public Boolean batchAddFeedbackCoupons(BatchAddProductFeedbackCouponsRequest request, SystemAdmin admin) {
+3448: public Boolean saveIntegralProduct(IntegralProductAddRequest request) {
+3461: BeanUtils.copyProperties(request, product);
+3516: BeanUtils.copyProperties(e, attrValue);
+3569: public Boolean updateIntegralProduct(IntegralProductAddRequest request) {
+3593: BeanUtils.copyProperties(request, product);
+3646: BeanUtils.copyProperties(e, attrValue);
+3716: BeanUtils.copyProperties(product, response);
+3728: BeanUtils.copyProperties(e, valueResponse);
+3783: public PageInfo<IntegralProductPageResponse> getIntegralProductPageByPlat(IntegralProductPageSearchRequest request) {
+3813: BeanUtils.copyProperties(product, productResponse);
+3842: public PageInfo<IntegralProductFrontResponse> findIntegralProductHotPage(PageParamRequest request) {
+3857: BeanUtils.copyProperties(product, response);
+3867: public PageInfo<IntegralProductFrontResponse> findIntegralIntervalProductPage(int startIntegral, int endIntegral, int page, int limit) {
+3885: BeanUtils.copyProperties(product, response);

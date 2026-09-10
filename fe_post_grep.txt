@@ -1,0 +1,16 @@
+﻿523: productUpdateApi,
+527: copyProductApi,
+528: importProductApi,
+549: name: 'ProductProductAdd',
+940: ? copyProductApi({ url: this.url })
+951: : importProductApi({ url: this.url, form: this.form })
+1209: getFromData() {
+1292: this.postData();
+1297: this.postData();
+1308: //  this.getFromData();
+1328: let data = this.getFromData();
+1331: // this.getFromData();
+1339: this.postData();
+1357: postData() {
+1359: let data = this.getFromData();
+1361: ? productUpdateApi(data)
